@@ -1,12 +1,7 @@
-export type HomeSection = {
-  id: string;
-  title: string;
-  description: string;
-};
+import type { AppStackParamList } from '../../../../app/navigation/navigation.types';
 
-export type HomeScreenContent = {
-  eyebrow: string;
+export type HomeMenuItem = {
+  route: keyof AppStackParamList;
   title: string;
   description: string;
-  sections: HomeSection[];
 };

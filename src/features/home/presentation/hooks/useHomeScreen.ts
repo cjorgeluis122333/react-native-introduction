@@ -1,14 +1,25 @@
-import { useEffect } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { logger } from '../../../../shared/services/logger.service';
-import { getHomeContent } from '../../application/use-cases/get-home-content';
+import type { AppStackParamList } from '../../../../app/navigation/navigation.types';
+import { useAuthSession } from '../../../../shared/hooks/useAuthSession';
+import { getHomeMenuItems } from '../../application/use-cases/get-home-content';
+import type { HomeMenuItem } from '../../domain/entities/home-content';
+
+type Navigation = NativeStackNavigationProp<AppStackParamList>;
 
 export function useHomeScreen() {
-  const content = getHomeContent();
+  const navigation = useNavigation<Navigation>();
+  const { clearSession } = useAuthSession();
+  const items = getHomeMenuItems();
 
-  useEffect(() => {
-    logger.info('Home screen mounted');
-  }, []);
+  const goToScreen = (item: HomeMenuItem) => {
+    navigation.navigate(item.route);
+  };
 
-  return { content };
+  return {
+    items,
+    goToScreen,
+    signOut: clearSession,
+  };
 }

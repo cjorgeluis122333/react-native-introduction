@@ -1,21 +1,23 @@
 import { StyleSheet, View } from 'react-native';
 
-import { InfoCard } from '../../../../shared/components/InfoCard';
+import { ActionCard } from '../../../../shared/components/ActionCard';
 import { spacing } from '../../../../shared/theme/spacing';
-import type { HomeSection } from '../../domain/entities/home-content';
+import type { HomeMenuItem } from '../../domain/entities/home-content';
 
 type HomeSectionListProps = {
-  sections: HomeSection[];
+  items: HomeMenuItem[];
+  onPressItem: (item: HomeMenuItem) => void;
 };
 
-export function HomeSectionList({ sections }: HomeSectionListProps) {
+export function HomeSectionList({ items, onPressItem }: HomeSectionListProps) {
   return (
     <View style={styles.list}>
-      {sections.map((section) => (
-        <InfoCard
-          key={section.id}
-          title={section.title}
-          description={section.description}
+      {items.map((item) => (
+        <ActionCard
+          description={item.description}
+          key={item.route}
+          onPress={() => onPressItem(item)}
+          title={item.title}
         />
       ))}
     </View>
