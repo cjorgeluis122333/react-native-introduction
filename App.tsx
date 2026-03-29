@@ -1,21 +1,5 @@
-import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet } from 'react-native';
-
-import { HomeScreen } from './src/screens/HomeScreen';
-import { colors } from './src/theme/colors';
+import { AppRoot } from './src/app/AppRoot';
 
 export default function App() {
-  return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar style="dark" />
-      <HomeScreen />
-    </SafeAreaView>
-  );
+  return <AppRoot />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-});
