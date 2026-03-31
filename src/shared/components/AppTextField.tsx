@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 
 import { colors } from '../theme/colors';
 import { radius } from '../theme/radius';
@@ -11,6 +11,7 @@ type AppTextFieldProps = {
   placeholder?: string;
   secureTextEntry?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  keyboardType?: KeyboardTypeOptions;
 };
 
 export function AppTextField({
@@ -20,12 +21,14 @@ export function AppTextField({
   placeholder,
   secureTextEntry = false,
   autoCapitalize = 'none',
+  keyboardType = 'default',
 }: AppTextFieldProps) {
   return (
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
         autoCapitalize={autoCapitalize}
+        keyboardType={keyboardType}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={colors.muted}

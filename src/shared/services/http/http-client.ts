@@ -22,14 +22,15 @@ function createHttpClient({ requiresAuth = false }: CreateHttpClientOptions = {}
       return config;
     }
 
-    const token = await authSessionStore.getAccessToken();
+    const session = await authSessionStore.getSession();
+    const token = session?.accessToken;
 
     if (!token) {
       return config;
     }
 
     const headers = AxiosHeaders.from(config.headers);
-    headers.set('Authorization', `Bearer ${token}`);
+    headers.set('Authorization', `${session?.tokenType ?? 'Bearer'} ${token}`);
     config.headers = headers;
 
     return config;

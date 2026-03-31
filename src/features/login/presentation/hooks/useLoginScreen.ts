@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
 import { useAuthSession } from '../../../../shared/hooks/useAuthSession';
-import type { LoginCredentials } from '../../domain/entities/login-credentials';
 import { login } from '../../application/use-cases/login';
+import type { LoginCredentials } from '../../domain/entities/login-credentials';
 
 const initialCredentials: LoginCredentials = {
-  email: '',
+  acc: '',
   password: '',
 };
 
@@ -23,8 +23,8 @@ export function useLoginScreen() {
   };
 
   const submit = async () => {
-    if (!credentials.email.trim() || !credentials.password.trim()) {
-      setError('Completa correo y contrasena para continuar.');
+    if (!credentials.acc.trim() || !credentials.password.trim()) {
+      setError('Completa ACC y contrasena para continuar.');
       return;
     }
 
@@ -33,7 +33,7 @@ export function useLoginScreen() {
 
     try {
       const session = await login({
-        email: credentials.email.trim(),
+        acc: credentials.acc.trim(),
         password: credentials.password,
       });
 

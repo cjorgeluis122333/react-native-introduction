@@ -1,18 +1,22 @@
 import { AxiosError } from 'axios';
 
 import { publicHttpClient } from '../../../../shared/services/http/http-client';
-import type { AuthSession, AuthUser } from '../../../../shared/types/auth.types';
+import type { AuthSession, AuthUser, SocioInfo } from '../../../../shared/types/auth.types';
 import type { LoginCredentials } from '../../domain/entities/login-credentials';
 
 const LOGIN_ENDPOINT = '/login';
 
 type LoginResponse = {
+  status?: string;
+  message?: string;
   accessToken?: string;
   access_token?: string;
   token?: string;
+  token_type?: string;
   refreshToken?: string | null;
   refresh_token?: string | null;
   user?: AuthUser | null;
+  socio_info?: SocioInfo | null;
 };
 
 function mapResponseToSession(data: LoginResponse): AuthSession {
@@ -25,7 +29,9 @@ function mapResponseToSession(data: LoginResponse): AuthSession {
   return {
     accessToken,
     refreshToken: data.refreshToken ?? data.refresh_token ?? null,
+    tokenType: data.token_type ?? 'Bearer',
     user: data.user ?? null,
+    socioInfo: data.socio_info ?? null,
   };
 }
 

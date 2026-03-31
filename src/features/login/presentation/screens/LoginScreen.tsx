@@ -19,16 +19,18 @@ export function LoginScreen() {
           <Text style={styles.eyebrow}>Acceso</Text>
           <ScreenTitle title="Login" />
           <Text style={styles.description}>
-            Inicia sesion para acceder a las pantallas privadas y utilizar el cliente autenticado.
+            Inicia sesion con tu ACC para acceder a las pantallas privadas del proyecto.
           </Text>
         </View>
 
         <View style={styles.form}>
           <AppTextField
-            label="Correo"
-            onChangeText={(value) => updateField('email', value)}
-            placeholder="correo@ejemplo.com"
-            value={credentials.email}
+            autoCapitalize="none"
+            keyboardType="numeric"
+            label="ACC"
+            onChangeText={(value) => updateField('acc', value)}
+            placeholder="5"
+            value={credentials.acc}
           />
           <AppTextField
             label="Contrasena"
